@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>kipli-deff — Cybersecurity Lab</title>
+  <meta name="description" content="Kipli-Deff — Cybersecurity lab: tools, blog, services, and local demo scanner." />
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--muted:#9aa4bd;--accent:#66e0ff;--accent-2:#7af78a}
+    [data-theme="light"]{--bg:#f6f8fb;--card:#ffffff;--muted:#53607a;--accent:#0066ff;--accent-2:#06a66a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;min-height:100vh;background:linear-gradient(180deg,var(--bg),#071025);color:#e6eef8}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#042133;font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{background:rgba(255,255,255,0.03);color:var(--accent)}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:28px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:8px}
+    .cta{margin-top:14px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#042133;font-weight:700;text-decoration:none}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* right column */
+    .scanner .input, .contact input, .contact textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .scanner .run{margin-top:10px}
+    .results{margin-top:12px;font-family:monospace;background:rgba(0,0,0,0.12);padding:12px;border-radius:8px;color:var(--accent)}
+
+    /* sections */
+    section.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .service{padding:18px;border-radius:10px}
+    .service h3{margin:0 0 8px 0}
+    .grid-blog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .blog{padding:14px;border-radius:10px}
+
+    footer{margin-top:30px;padding:20px 0;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.section{padding:18px}.grid-blog,section.services{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){.grid-blog,section.services{grid-template-columns:1fr}}
+
+    /* tiny utilities */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.02)}
+    .flex{display:flex;gap:8px;align-items:center}
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">KD</div>
+        <div>
+          <div style="font-weight:800">kipli-deff</div>
+          <div class="small">Cybersecurity · Lab · Tools</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#tools">Tools</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" title="Toggle theme" style="background:transparent;border:0;color:var(--muted);cursor:pointer;font-weight:700">🌗</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div>
+          <div class="card">
+            <h1>kipli-deff — Cybersecurity Lab</h1>
+            <p class="lead">Platform lokal untuk belajar keamanan siber: tutorial, tool demo, dan blog. Semua contoh aman untuk testing — tidak melakukan serangan nyata.</p>
+            <div class="cta">
+              <a class="btn" href="#tools">Coba Tools Lokal</a>
+              <span style="margin-left:12px" class="pill">Offline-ready</span>
+            </div>
+            <div style="margin-top:16px" class="small muted">Fokus: edukasi, testing environment, awareness.</div>
+          </div>
+
+          <section id="services" class="services">
+            <div class="card service">
+              <h3>Penetration Lab</h3>
+              <p class="muted">Lab aman untuk belajar pen-testing, simulasi kerentanan, sandbox VM.</p>
+            </div>
+            <div class="card service">
+              <h3>Training & Workshop</h3>
+              <p class="muted">Materi hands-on: web security, network, forensik, dan CTF mini.</p>
+            </div>
+            <div class="card service">
+              <h3>Consulting</h3>
+              <p class="muted">Audit keamanan internal, rekomendasi perbaikan, dan hardening policies.</p>
+            </div>
+          </section>
+
+          <section id="blog" style="margin-top:18px">
+            <h2 style="margin:0 0 8px 0">Latest posts</h2>
+            <div class="grid-blog">
+              <article class="card blog">
+                <h4>Memahami XSS: Dasar & Mitigasi</h4>
+                <p class="muted">Ringkasan: jenis XSS, contoh, dan cara mencegahnya pada aplikasi web.</p>
+                <div class="small muted" style="margin-top:10px">Apr 2025 · 6 min read</div>
+              </article>
+              <article class="card blog">
+                <h4>Hardening Server Linux</h4>
+                <p class="muted">Checklist sederhana untuk memperkuat server dari serangan umum.</p>
+                <div class="small muted" style="margin-top:10px">Mar 2025 · 5 min read</div>
+              </article>
+              <article class="card blog">
+                <h4>RAG untuk Forensik Digital</h4>
+                <p class="muted">Cara memanfaatkan retrieval + LLM untuk analisa bukti digital.</p>
+                <div class="small muted" style="margin-top:10px">Feb 2025 · 8 min read</div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="card scanner">
+          <h3 style="margin-top:0">Tool Demo — Local Scanner (safe)</h3>
+          <p class="small muted">Masukkan hostname atau IP (contoh: 127.0.0.1). Ini adalah simulasi yang aman — tidak melakukan scanning jaringan nyata.</p>
+          <input id="target" class="input" placeholder="127.0.0.1 or example.local" />
+          <div class="run">
+            <button id="runScan" class="btn">Jalankan Simulasi Scan</button>
+            <button id="clearScan" style="margin-left:8px;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer">Clear</button>
+          </div>
+          <div id="scanResults" class="results" aria-live="polite"></div>
+
+          <div style="margin-top:12px" class="small muted">Status feed</div>
+          <div style="margin-top:8px">
+            <div class="small pill">Malware intel: none</div>
+            <div class="small pill" style="margin-left:6px">Open ports (demo): 22,80</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="tools" style="margin-top:18px">
+        <h2>Tools Lokal</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <div class="card" style="min-width:220px"> 
+            <h4>Payload Builder</h4>
+            <p class="muted">Membuat payload aman untuk edukasi (XSS proof-of-concept yang tereksplisitkan, tanpa eksploit nyata).</p>
+          </div>
+          <div class="card" style="min-width:220px">
+            <h4>Log Analyzer</h4>
+            <p class="muted">Unggah log (txt) untuk analisa dan highlights anomali.</p>
+          </div>
+          <div class="card" style="min-width:220px">
+            <h4>Config Checker</h4>
+            <p class="muted">Cek konfigurasi server secara statis (saran hardening).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px" class="card contact">
+        <h2>Hubungi kami</h2>
+        <p class="muted">Isi pesan, ini hanya demo — form tidak mengirim apa-apa tanpa backend.</p>
+        <div style="display:grid;gap:8px;max-width:640px">
+          <input id="name" placeholder="Nama" />
+          <input id="email" placeholder="Email" />
+          <textarea id="message" rows="4" placeholder="Pesan"></textarea>
+          <div style="display:flex;gap:8px">
+            <button id="sendMsg" class="btn">Kirim</button>
+            <button id="resetMsg" style="background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:var(--muted)">Reset</button>
+          </div>
+          <div id="formNote" class="small muted"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      kipli-deff © 2025 — Demo educational website. Tidak digunakan untuk tujuan ilegal.
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    themeToggle.addEventListener('click', ()=>{
+      const current = body.getAttribute('data-theme') || 'dark';
+      body.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Simple safe scanner simulation
+    const runScan = document.getElementById('runScan');
+    const clearScan = document.getElementById('clearScan');
+    const scanResults = document.getElementById('scanResults');
+    const targetInput = document.getElementById('target');
+
+    function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+    runScan.addEventListener('click', async ()=>{
+      const target = targetInput.value.trim() || '127.0.0.1';
+      scanResults.textContent = '';
+      scanResults.textContent = `Starting safe simulation for ${target}...`;
+      await sleep(700);
+      scanResults.textContent += '\n[1/4] Resolving host...';
+      await sleep(600);
+      scanResults.textContent += '\n[2/4] Checking common services...';
+      await sleep(800);
+      scanResults.textContent += '\n[3/4] Static analysis (demo signatures)...';
+      await sleep(900);
+      // simulated findings
+      const findings = [];
+      if(target.includes('127') || target.includes('localhost')){
+        findings.push('Port 22: SSH (secure)');
+        findings.push('Port 80: HTTP (info)');
+      } else if(target.match(/^[0-9.]+$/)){
+        findings.push('Port 22: filtered');
+        findings.push('Port 443: TLS present');
+      } else {
+        findings.push('No active demo ports detected');
+      }
+      await sleep(600);
+      scanResults.textContent += '\n[4/4] Reporting...\n\n' + findings.join('\n');
+      scanResults.textContent += '\n\nNote: Ini hanya simulasi UI. Untuk memindai jaringan nyata gunakan tool resmi dan izin dari pemilik.';
+    });
+    clearScan.addEventListener('click', ()=>{scanResults.textContent = ''; targetInput.value = '';});
+
+    // Contact form (local validation only)
+    const sendBtn = document.getElementById('sendMsg');
+    const resetBtn = document.getElementById('resetMsg');
+    const nameF = document.getElementById('name');
+    const emailF = document.getElementById('email');
+    const msgF = document.getElementById('message');
+    const note = document.getElementById('formNote');
+
+    sendBtn.addEventListener('click', ()=>{
+      const n = nameF.value.trim();
+      const e = emailF.value.trim();
+      const m = msgF.value.trim();
+      if(!n || !e || !m){note.textContent = 'Mohon isi semua field sebelum mengirim.'; return}
+      if(!/^\S+@\S+\.\S+$/.test(e)){note.textContent = 'Format email tidak valid.'; return}
+      // demo: do not send — show message
+      note.textContent = 'Pesan tersimpan secara lokal (demo). Untuk mengirim, tambahkan backend API.';
+      nameF.value = emailF.value = msgF.value = '';
+    });
+    resetBtn.addEventListener('click', ()=>{nameF.value = emailF.value = msgF.value = ''; note.textContent = '';});
+
+    // Accessibility: simple skipNav on load
+    window.addEventListener('load', ()=>{document.querySelectorAll('button, a').forEach(el=>el.setAttribute('tabindex', '0'))});
+  </script>
+</body>
+</html>
